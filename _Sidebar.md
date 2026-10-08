@@ -1,0 +1,18 @@
+**[JettsTUI](Home)**
+
+- [Installation](Installation)
+- [Quick start](Quick-Start)
+- [Interfaces](Interfaces)
+- [CLI reference](CLI-Reference)
+- [Slash commands](Slash-Commands)
+- [Models & providers](Models-and-Providers)
+- [Tools & toolsets](Tools-and-Toolsets)
+- [Skills & memory](Skills-and-Memory)
+- [Automation](Automation)
+- [Messaging gateway](Messaging-Gateway)
+- [Profiles](Profiles)
+- [Plugins & MCP](Plugins-and-MCP)
+- [Security](Security)
+- [Configuration](Configuration)
+- [Docker](Docker)
+- [Troubleshooting & FAQ](Troubleshooting)
