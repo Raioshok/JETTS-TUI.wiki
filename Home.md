@@ -18,7 +18,7 @@
 
 ## Feature guides
 
-- [Models & providers](Models-and-Providers) — 44 providers, fallbacks, credential pools
+- [Models & providers](Models-and-Providers) — 45 providers, fallbacks, credential pools
 - [Tools & toolsets](Tools-and-Toolsets) — terminal, browser, web, vision, code execution, and more
 - [Skills & memory](Skills-and-Memory) — 182 skills, memory providers, curator
 - [Automation](Automation) — subagents, kanban, cron, webhooks
@@ -32,7 +32,7 @@
 
 - **Full-screen terminal UI** (`jettstui`) — Ink/React TUI with streaming output, multiline composer, slash-command autocomplete, `@file` references, session switcher, live tool activity, approval prompts, and image paste.
 - **Classic CLI** (`jettstui chat`) — prompt_toolkit REPL with Rich panels and themed spinners.
-- **Desktop app** (`jettstui desktop`) — Electron app with a chat transcript, projects, file previews, review pane, integrated terminal, command palette, and light/dark themes.
+- **Desktop app** (`jettstui desktop`, or the Start menu on Windows) — Electron app with a chat transcript, projects, file previews, review pane, integrated terminal, command palette, and light/dark themes.
 - **Web dashboard** (`jettstui dashboard`) — browser admin for sessions, models, logs, cron, skills, plugins, MCP, channels, webhooks, pairing, profiles, config, keys, and system health, plus the embedded TUI.
 - **Messaging gateway** (`jettstui gateway`) — the same agent on 29 chat platforms with per-chat sessions.
 - **Headless backend** (`jettstui serve`) — JSON-RPC/WebSocket server that powers the desktop app and remote clients.
@@ -43,8 +43,8 @@
 
 ### Models & providers
 
-- **44 inference providers** built in as plugins, plus any OpenAI-compatible endpoint.
-- **Sign-in providers** — ChatGPT/Codex, GitHub Copilot, Qwen, MiniMax, and xAI OAuth flows; `jettstui proxy` exposes them as a local OpenAI-compatible endpoint.
+- **45 inference providers** built in as plugins, plus any OpenAI-compatible endpoint.
+- **Sign-in providers** — ChatGPT/Codex, GitHub Copilot, Qwen, MiniMax, and xAI OAuth flows (`jettstui proxy` exposes them as a local OpenAI-compatible endpoint), plus **Google Antigravity**: sign in with a Google AI Pro / Ultra plan to use Gemini 3 and Claude.
 - **Fallback providers** (`jettstui fallback`) tried automatically when the primary model fails.
 - **Credential pools** (`jettstui auth`) — rotate several keys per provider with cooldown on rate limits.
 - **Mixture of Agents** (`jettstui moa`) — fan a prompt out to reference models and aggregate.

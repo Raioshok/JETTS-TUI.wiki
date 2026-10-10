@@ -18,6 +18,8 @@ Streaming responses, a multiline composer with slash-command and path completion
 jettstui desktop      # builds on first run, then launches
 ```
 
+On Windows the one-line installer builds the app and adds **JettsTUI** to the Start menu and the Desktop, so you can open it like any other app. Sign-in providers (ChatGPT, MiniMax, xAI, Google Antigravity, ...) connect from the app's provider list without a terminal.
+
 <img src="https://raw.githubusercontent.com/Raioshok/JETTS-TUI/main/docs/assets/screenshots/desktop-home.png" alt="Desktop app dark" width="100%">
 
 <img src="https://raw.githubusercontent.com/Raioshok/JETTS-TUI/main/docs/assets/screenshots/desktop-chat.png" alt="Desktop app conversation" width="100%">

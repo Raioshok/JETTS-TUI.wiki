@@ -10,7 +10,15 @@ cd JETTS-TUI
 bash setup-jetts-tui.sh
 ```
 
-**Windows (PowerShell)**
+**Windows (PowerShell) — one-line installer**
+
+```powershell
+iex (irm https://raw.githubusercontent.com/Raioshok/JETTS-TUI/main/scripts/install.ps1)
+```
+
+This installs JettsTUI into `%LOCALAPPDATA%\jettstui`, builds the desktop app, and adds **JettsTUI** to the Start menu (so Windows search finds it) and to your Desktop. If the desktop build fails (for example because the desktop app is open and its files are locked), the CLI install still completes; build it later with `jettstui desktop`. To skip the desktop app, download `install.ps1` and run `.\install.ps1 -NoDesktop`.
+
+**Windows (PowerShell) — from a clone**
 
 ```powershell
 git clone https://github.com/Raioshok/JETTS-TUI.git
@@ -27,6 +35,15 @@ The setup script creates a virtual environment with [`uv`](https://github.com/as
 | `--skip-setup` | `-SkipSetup` | Install without running the setup wizard |
 | `--recreate` | `-Recreate` | Delete and rebuild the virtual environment |
 
+## Windows installer options (`install.ps1`)
+
+| Option | Effect |
+| --- | --- |
+| *(none)* | Full install, including the desktop app and its Start menu / Desktop shortcuts |
+| `-NoDesktop` | Skip the desktop app |
+| `-IncludeDesktop` | Always build the desktop app, and fail the install if that build fails |
+| `-Branch <name>` | Install a branch other than `main` |
+
 ## Other installs
 
 - **Docker** — see [Docker](Docker).
@@ -40,6 +57,17 @@ The setup script creates a virtual environment with [`uv`](https://github.com/as
 jettstui update           # pull the latest version and re-sync dependencies and skills
 jettstui version          # show the installed version
 jettstui uninstall        # remove JettsTUI (your ~/.jettstui data is kept unless you choose otherwise)
+```
+
+`jettstui update` always updates against `main`. An install that is on another branch is switched to `main` and stays there, and the update installs its dependencies and builds even if `main` has nothing newer to pull. On Windows, close the desktop app first: its backend keeps files locked, and the updater stops with a message naming the process.
+
+Installs made before this fix could fail with `'origin/main' is not a commit`, or keep reporting "Already up to date" while still on an old branch. Fix them once from the install folder:
+
+```powershell
+cd $env:LOCALAPPDATA\jettstui\jettstui
+git fetch origin +refs/heads/main:refs/remotes/origin/main
+git checkout -B main origin/main
+jettstui update
 ```
 
 ## Where things live
